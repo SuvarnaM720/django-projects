@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0913">
+    <meta name="description" content="Portfolio of M. Suvarna, a B.Tech Computer Science student and aspiring software developer.">
+    <title>{% block title %}M. Suvarna — Aspiring Software Developer{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'portfolio/css/portfolio.css' %}">
+</head>
+<body>
+    <header class="p-header">
+        <nav class="p-nav p-container" aria-label="Main navigation">
+            <a class="p-brand" href="{% url 'portfolio:home' %}" aria-label="M. Suvarna portfolio home">
+                <span class="p-brand-mark">S</span>
+                <span>suvarna<span class="p-accent">.</span></span>
+            </a>
+            <input class="p-menu-check" type="checkbox" id="p-menu-check">
+            <label class="p-menu-toggle" for="p-menu-check"><span class="p-sr-only">Toggle navigation</span><i></i><i></i><i></i></label>
+            <div class="p-nav-links">
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact" class="p-nav-contact">Let’s talk <span aria-hidden="true">↗</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="p-footer">
+        <div class="p-container p-footer-inner">
+            <a class="p-brand" href="{% url 'portfolio:home' %}">
+                <span class="p-brand-mark">S</span>
+                <span>suvarna<span class="p-accent">.</span></span>
+            </a>
+            <span>Designed with purpose. Built with curiosity.</span>
+            <a class="p-back-top" href="#top">Back to top ↑</a>
+        </div>
+    </footer>
+</body>
+</html>

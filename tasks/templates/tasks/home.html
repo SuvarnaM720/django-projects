@@ -1,0 +1,95 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}Home — Daymark{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR SPACE TO GET THINGS DONE</span>
+        <h1>A little more focus.<br><span>A lot more progress.</span></h1>
+        <p>Keep your priorities clear, find your next step, and make every day feel a little lighter.</p>
+        <div class="hero-actions">
+            <a class="button button-primary" href="{% url 'tasks:task_list' %}">Go to my tasks <span aria-hidden="true">→</span></a>
+            <a class="button button-quiet" href="{% url 'tasks:task_create' %}">＋ Add a task</a>
+        </div>
+        <div class="hero-note"><span class="note-check">✓</span> One task at a time is still progress.</div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+        <div class="art-glow"></div>
+        <div class="art-card art-card-back">
+            <span class="art-mini-dot"></span>
+            <span class="art-lines"><i></i><i></i></span>
+        </div>
+        <div class="art-card art-card-front">
+            <div class="art-card-heading"><span class="art-check">✓</span><span>Today, at your pace</span></div>
+            <div class="art-task"><span class="art-box done">✓</span><span class="art-strike">Set a clear intention</span></div>
+            <div class="art-task"><span class="art-box"></span><span>Take the next small step</span></div>
+            <div class="art-task"><span class="art-box"></span><span>Celebrate the progress</span></div>
+            <div class="art-progress"><span></span></div>
+            <div class="art-progress-label"><span>YOUR MOMENTUM</span><strong>33%</strong></div>
+        </div>
+        <div class="art-sparkle sparkle-one">✦</div>
+        <div class="art-sparkle sparkle-two">✧</div>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">YOUR OVERVIEW</span>
+            <h2>Small steps add up.</h2>
+        </div>
+        <a class="text-link" href="{% url 'tasks:task_list' %}">View all tasks <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="stats-grid">
+        <article class="stat-card">
+            <span class="stat-icon icon-lilac">▤</span>
+            <span class="stat-label">All tasks</span>
+            <strong>{{ total_tasks }}</strong>
+            <span class="stat-caption">Everything on your list</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon icon-peach">◷</span>
+            <span class="stat-label">In progress</span>
+            <strong>{{ pending_tasks }}</strong>
+            <span class="stat-caption">Ready for your next step</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon icon-mint">✓</span>
+            <span class="stat-label">Completed</span>
+            <strong>{{ completed_tasks }}</strong>
+            <span class="stat-caption">Progress worth celebrating</span>
+        </article>
+    </div>
+</section>
+
+<section class="section-block recent-section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">A FRESH START</span>
+            <h2>Your latest tasks</h2>
+        </div>
+        <a class="button button-outline button-small" href="{% url 'tasks:task_create' %}">＋ New task</a>
+    </div>
+    {% if recent_tasks %}
+        <div class="recent-list">
+            {% for task in recent_tasks %}
+                <a class="recent-item" href="{% url 'tasks:task_update' task.pk %}">
+                    <span class="recent-check {% if task.completed %}is-done{% endif %}">{% if task.completed %}✓{% endif %}</span>
+                    <span class="recent-title {% if task.completed %}is-complete{% endif %}">{{ task.title }}</span>
+                    <span class="priority-pill priority-{{ task.priority }}">{{ task.get_priority_display }}</span>
+                    {% if task.due_date %}<span class="recent-date">{{ task.due_date|date:"M j" }}</span>{% endif %}
+                    <span class="recent-arrow" aria-hidden="true">→</span>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-card">
+            <span class="empty-icon">✦</span>
+            <h3>Your next chapter starts here.</h3>
+            <p>Add your first task and give a good idea somewhere to go.</p>
+            <a class="button button-primary button-small" href="{% url 'tasks:task_create' %}">Create your first task</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

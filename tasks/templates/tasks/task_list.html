@@ -1,0 +1,93 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}My tasks — Daymark{% endblock %}
+
+{% block content %}
+<section class="dashboard-header">
+    <div>
+        <span class="eyebrow">YOUR PERSONAL WORKSPACE</span>
+        <h1>My tasks<span class="brand-period">.</span></h1>
+        <p>Make space for what matters. The rest can wait.</p>
+    </div>
+    <a class="button button-primary" href="{% url 'tasks:task_create' %}"><span aria-hidden="true">＋</span> Add a task</a>
+</section>
+
+<div class="dashboard-stats">
+    <span><strong>{{ total_tasks }}</strong> total</span>
+    <span class="stats-divider"></span>
+    <span><strong>{{ pending_tasks }}</strong> in progress</span>
+    <span class="stats-divider"></span>
+    <span><strong>{{ completed_tasks }}</strong> completed</span>
+</div>
+
+<form class="filter-bar" method="get">
+    <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" name="q" value="{{ query }}" placeholder="Search your tasks..." aria-label="Search tasks">
+    </label>
+    <label class="filter-select">
+        <span class="sr-only">Task status</span>
+        <select name="status">
+            <option value="all" {% if selected_status == 'all' %}selected{% endif %}>All tasks</option>
+            <option value="pending" {% if selected_status == 'pending' %}selected{% endif %}>In progress</option>
+            <option value="completed" {% if selected_status == 'completed' %}selected{% endif %}>Completed</option>
+        </select>
+    </label>
+    <label class="filter-select">
+        <span class="sr-only">Priority</span>
+        <select name="priority">
+            <option value="all" {% if selected_priority == 'all' %}selected{% endif %}>Any priority</option>
+            <option value="high" {% if selected_priority == 'high' %}selected{% endif %}>High priority</option>
+            <option value="normal" {% if selected_priority == 'normal' %}selected{% endif %}>Normal priority</option>
+            <option value="low" {% if selected_priority == 'low' %}selected{% endif %}>Low priority</option>
+        </select>
+    </label>
+    <button class="button button-secondary button-small" type="submit">Filter</button>
+    {% if query or selected_status != 'all' or selected_priority != 'all' %}
+        <a class="clear-filters" href="{% url 'tasks:task_list' %}">Clear</a>
+    {% endif %}
+</form>
+
+<section class="task-list" aria-label="Tasks">
+    {% for task in tasks %}
+        <article class="task-card {% if task.completed %}task-card-complete{% endif %}">
+            <form class="completion-form" method="post" action="{% url 'tasks:task_toggle' task.pk %}">
+                {% csrf_token %}
+                <button class="task-checkbox {% if task.completed %}checked{% endif %}" type="submit" aria-label="{% if task.completed %}Mark {{ task.title }} incomplete{% else %}Mark {{ task.title }} complete{% endif %}">
+                    {% if task.completed %}✓{% endif %}
+                </button>
+            </form>
+            <div class="task-main">
+                <div class="task-title-row">
+                    <h2 class="{% if task.completed %}is-complete{% endif %}">{{ task.title }}</h2>
+                    <span class="priority-pill priority-{{ task.priority }}">{{ task.get_priority_display }}</span>
+                </div>
+                {% if task.description %}<p class="task-description">{{ task.description|linebreaksbr }}</p>{% endif %}
+                <div class="task-meta">
+                    {% if task.due_date %}
+                        <span class="due-date {% if not task.completed and task.due_date < today %}overdue{% endif %}">◷ {{ task.due_date|date:"M j, Y" }}</span>
+                    {% else %}
+                        <span class="no-due-date">No due date</span>
+                    {% endif %}
+                    {% if task.completed %}<span class="completed-label">Completed</span>{% endif %}
+                </div>
+            </div>
+            <div class="task-actions">
+                <a class="icon-action" href="{% url 'tasks:task_update' task.pk %}" aria-label="Edit {{ task.title }}" title="Edit task">✎</a>
+                <a class="icon-action delete-action" href="{% url 'tasks:task_delete' task.pk %}" aria-label="Delete {{ task.title }}" title="Delete task">⌫</a>
+            </div>
+        </article>
+    {% empty %}
+        <div class="empty-card task-empty">
+            <span class="empty-icon">⌕</span>
+            <h3>{% if query or selected_status != 'all' or selected_priority != 'all' %}No tasks match those filters.{% else %}Nothing on your list just yet.{% endif %}</h3>
+            <p>{% if query or selected_status != 'all' or selected_priority != 'all' %}Try another search or clear the filters.{% else %}Add a task when you’re ready to begin.{% endif %}</p>
+            {% if query or selected_status != 'all' or selected_priority != 'all' %}
+                <a class="button button-outline button-small" href="{% url 'tasks:task_list' %}">Clear filters</a>
+            {% else %}
+                <a class="button button-primary button-small" href="{% url 'tasks:task_create' %}">Add your first task</a>
+            {% endif %}
+        </div>
+    {% endfor %}
+</section>
+{% endblock %}

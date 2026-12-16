@@ -1,0 +1,243 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block content %}
+<div id="top"></div>
+<section class="p-hero p-container">
+    <div class="p-hero-copy">
+        <div class="p-availability"><span></span> LEARNING · BUILDING · GROWING</div>
+        <p class="p-hero-kicker">HELLO, I’M</p>
+        <h1>M. <span>Suvarna</span><span class="p-hero-period">.</span></h1>
+        <h2>B.Tech 3rd Year <span>CSE Student</span></h2>
+        <p class="p-hero-intro">I’m a curious computer science student who enjoys turning ideas into useful digital experiences. I’m building my skills one project at a time, with a goal of becoming a thoughtful and capable software developer.</p>
+        <p class="p-college"><span aria-hidden="true">⌖</span> Srinivasa Ramanujan Institute of Technology</p>
+        <div class="p-hero-actions">
+            <a class="p-button p-button-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+            <a class="p-button p-button-outline" href="#contact">Get in touch</a>
+        </div>
+        <div class="p-hero-social">
+            <span>FIND ME ON</span>
+            <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile placeholder">GH</a>
+            <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile placeholder">in</a>
+        </div>
+    </div>
+    <div class="p-hero-visual">
+        <div class="p-orbit p-orbit-one"></div>
+        <div class="p-orbit p-orbit-two"></div>
+        <div class="p-image-frame">
+            <div class="p-image-glow"></div>
+            <img src="{% static 'portfolio/images/profile.jpg' %}" alt="M. Suvarna">
+        </div>
+        <span class="p-float-tag p-tag-code"><span>&lt;/&gt;</span> always learning</span>
+        <span class="p-float-tag p-tag-star">✳ <span>curiosity first</span></span>
+        <span class="p-visual-dot p-dot-one"></span>
+        <span class="p-visual-dot p-dot-two"></span>
+    </div>
+    <a class="p-scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
+</section>
+
+<section class="p-section p-about" id="about">
+    <div class="p-container">
+        <div class="p-section-label"><span>01</span> A LITTLE ABOUT ME</div>
+        <div class="p-about-grid">
+            <div>
+                <h2 class="p-section-title">Building a future<br>one <span>curious step</span> at a time.</h2>
+            </div>
+            <div class="p-about-copy">
+                <p>I’m pursuing a B.Tech in Computer Science and Engineering at Srinivasa Ramanujan Institute of Technology. I enjoy learning how software works, exploring new technologies, and solving problems through code.</p>
+                <p>My goal is to become a software developer who creates reliable, useful products. Every project and new skill is another step toward that goal.</p>
+                <a class="p-inline-link" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+        <div class="p-values-row">
+            <div><span class="p-value-number">01</span><span>Stay curious</span></div>
+            <div><span class="p-value-number">02</span><span>Learn by building</span></div>
+            <div><span class="p-value-number">03</span><span>Keep getting better</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="p-section p-education" id="education">
+    <div class="p-container">
+        <div class="p-section-label"><span>02</span> MY LEARNING PATH</div>
+        <div class="p-section-heading">
+            <h2 class="p-section-title">Education<span class="p-accent">.</span></h2>
+            <p>A foundation for a lifetime of learning.</p>
+        </div>
+        <div class="p-education-grid">
+            <article class="p-education-card p-education-current">
+                <div class="p-education-top">
+                    <span class="p-card-index">01 / B.TECH</span>
+                    <span class="p-education-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="m2 9 10-5 10 5-10 5L2 9Z"/>
+                            <path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/>
+                        </svg>
+                    </span>
+                </div>
+                <h3>B.Tech – Computer Science and Engineering</h3>
+                <p class="p-education-school"><strong>College</strong>Srinivasa Ramanujan Institute of Technology, Anantapuramu</p>
+                <div class="p-education-duration"><span aria-hidden="true">◷</span><span>2024–2028</span></div>
+                <div class="p-education-score"><span>CGPA</span><strong>7.09</strong></div>
+            </article>
+            <article class="p-education-card">
+                <div class="p-education-top">
+                    <span class="p-card-index">02 / INTERMEDIATE</span>
+                    <span class="p-education-icon p-education-icon-blue" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="m2 9 10-5 10 5-10 5L2 9Z"/>
+                            <path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/>
+                        </svg>
+                    </span>
+                </div>
+                <h3>Intermediate – MPC</h3>
+                <p class="p-education-school"><strong>College</strong>Sri Medha V Junior College, Anantapuramu</p>
+                <div class="p-education-duration"><span aria-hidden="true">◷</span><span>2022–2024</span></div>
+                <div class="p-education-score"><span>Percentage</span><strong>79%</strong></div>
+            </article>
+            <article class="p-education-card">
+                <div class="p-education-top">
+                    <span class="p-card-index">03 / SCHOOL</span>
+                    <span class="p-education-icon p-education-icon-green" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M3 21V8l9-5 9 5v13M2 21h20"/>
+                            <path d="M8 21v-5h8v5M7 10h.01M12 10h.01M17 10h.01"/>
+                        </svg>
+                    </span>
+                </div>
+                <h3>SSC</h3>
+                <p class="p-education-school"><strong>School</strong>ZPHS</p>
+                <div class="p-education-duration"><span aria-hidden="true">◷</span><span>2021–2022</span></div>
+                <div class="p-education-score"><span>Percentage</span><strong>69%</strong></div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="p-section p-skills" id="skills">
+    <div class="p-container">
+        <div class="p-section-label"><span>03</span> TOOLS I’M GROWING WITH</div>
+        <div class="p-section-heading">
+            <h2 class="p-section-title">Technical skills<span class="p-accent">.</span></h2>
+            <p>Learning, practicing, and putting them to use.</p>
+        </div>
+        <div class="p-skills-grid">
+            <article class="p-skill-card"><span class="p-skill-symbol symbol-c">C</span><h3>C</h3><span>Programming</span></article>
+            <article class="p-skill-card"><span class="p-skill-symbol symbol-python">Py</span><h3>Python</h3><span>Programming</span></article>
+            <article class="p-skill-card"><span class="p-skill-symbol symbol-java">Ja</span><h3>Java</h3><span>Programming</span></article>
+            <article class="p-skill-card"><span class="p-skill-symbol symbol-html">&lt;/&gt;</span><h3>HTML</h3><span>Web</span></article>
+            <article class="p-skill-card"><span class="p-skill-symbol symbol-css">#</span><h3>CSS</h3><span>Web</span></article>
+            <article class="p-skill-card"><span class="p-skill-symbol symbol-sql">⌘</span><h3>SQL</h3><span>Database</span></article>
+            <article class="p-skill-card"><span class="p-skill-symbol symbol-dsa">{ }</span><h3>Data Structures</h3><span>Computer science</span></article>
+        </div>
+    </div>
+</section>
+
+<section class="p-section p-projects" id="projects">
+    <div class="p-container">
+        <div class="p-section-label"><span>04</span> THINGS I’VE BEEN WORKING ON</div>
+        <div class="p-section-heading">
+            <h2 class="p-section-title">Selected projects<span class="p-accent">.</span></h2>
+            <p>Ideas become clearer when you build them.</p>
+        </div>
+        <div class="p-project-grid">
+            <article class="p-project-card">
+                <div class="p-project-art p-project-art-task">
+                    <span class="p-project-window">
+                        <span class="p-window-dots"><i></i><i></i><i></i></span>
+                        <span class="p-window-row"><b>✓</b><i></i></span>
+                        <span class="p-window-row"><b></b><i></i></span>
+                        <span class="p-window-row"><b></b><i></i></span>
+                    </span>
+                    <span class="p-project-number">01</span>
+                </div>
+                <div class="p-project-info">
+                    <span class="p-project-type">DJANGO · WEB APPLICATION</span>
+                    <h3>Django Task Management System</h3>
+                    <p>A task management website built with Django, featuring task creation, editing, search, priority filters, and completion tracking.</p>
+                    <div class="p-project-footer">
+                        <span class="p-project-tag">Python</span><span class="p-project-tag">Django</span><span class="p-project-tag">SQLite</span>
+                        <a href="{% url 'tasks:task_list' %}" aria-label="Open the task management project">↗</a>
+                    </div>
+                </div>
+            </article>
+            <article class="p-project-card">
+                <div class="p-project-art p-project-art-translator">
+                    <span class="p-translation-card"><strong>EN</strong><span>→</span><strong>తె</strong></span>
+                    <span class="p-translation-lines"><i></i><i></i><i></i></span>
+                    <span class="p-project-number">02</span>
+                </div>
+                <div class="p-project-info">
+                    <span class="p-project-type">LANGUAGE · TRANSLATION</span>
+                    <h3>English to Telugu Translator</h3>
+                    <p>A language-focused project exploring how technology can help connect English and Telugu speakers.</p>
+                    <div class="p-project-footer">
+                        <span class="p-project-tag">Language</span><span class="p-project-tag">Translation</span>
+                        <span class="p-project-link-note">Personal project</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="p-section p-certifications" id="certifications">
+    <div class="p-container p-cert-layout">
+        <div>
+            <div class="p-section-label"><span>05</span> MILESTONES</div>
+            <h2 class="p-section-title">Certifications &<br>achievements<span class="p-accent">.</span></h2>
+            <p class="p-cert-intro">A few milestones from my learning journey so far.</p>
+        </div>
+        <div class="p-cert-list">
+            <article class="p-cert-item">
+                <span class="p-cert-icon">✳</span>
+                <div><h3>NPTEL Computer Networks</h3><p>Course certification</p></div>
+                <span class="p-cert-arrow">↗</span>
+            </article>
+            <article class="p-cert-item">
+                <span class="p-cert-icon p-cert-icon-purple">⌘</span>
+                <div><h3>CodeBuzz Coding Challenge</h3><p>Coding challenge</p></div>
+                <span class="p-cert-arrow">↗</span>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="p-section p-goals">
+    <div class="p-container">
+        <div class="p-section-label"><span>06</span> WHERE I’M HEADED</div>
+        <div class="p-goals-heading">
+            <h2 class="p-section-title">The journey<br>is the <span>goal.</span></h2>
+            <p>Clear intentions help me make steady progress, while staying open to new things to learn along the way.</p>
+        </div>
+        <div class="p-goals-grid">
+            <article class="p-goal-card">
+                <span class="p-goal-label">SHORT-TERM GOAL</span>
+                <span class="p-goal-icon">↗</span>
+                <h3>Build a strong foundation.</h3>
+                <p>Strengthen my programming fundamentals, practice problem-solving, and create more hands-on projects.</p>
+            </article>
+            <article class="p-goal-card">
+                <span class="p-goal-label">LONG-TERM GOAL</span>
+                <span class="p-goal-icon">✳</span>
+                <h3>Grow into a software developer.</h3>
+                <p>Become a thoughtful software developer who builds reliable, meaningful products and keeps learning throughout my career.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="p-contact" id="contact">
+    <div class="p-container p-contact-inner">
+        <div class="p-section-label"><span>07</span> CONTACT · YOUR NEXT HELLO</div>
+        <h2>Have an idea?<br><span>Let’s talk.</span></h2>
+        <p>I’m always glad to connect, learn, and explore new opportunities.</p>
+        <a class="p-button p-button-light" href="mailto:your-email@example.com">Say hello <span aria-hidden="true">↗</span></a>
+        <div class="p-contact-links">
+            <a href="mailto:your-email@example.com"><span>EMAIL</span>your-email@example.com <b>↗</b></a>
+            <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer"><span>GITHUB</span>github.com/your-username <b>↗</b></a>
+            <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer"><span>LINKEDIN</span>linkedin.com/in/your-profile <b>↗</b></a>
+        </div>
+    </div>
+</section>
+{% endblock %}

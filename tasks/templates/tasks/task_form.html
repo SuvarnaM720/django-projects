@@ -1,0 +1,34 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}{{ page_title }} — Daymark{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <a class="back-link" href="{% url 'tasks:task_list' %}">← Back to my tasks</a>
+    <div class="form-card">
+        <div class="form-heading">
+            <span class="eyebrow">{% if task %}MAKE IT YOUR OWN{% else %}A GOOD PLACE TO START{% endif %}</span>
+            <h1>{{ page_title }}<span class="brand-period">.</span></h1>
+            <p>{% if task %}A quick update can help you keep moving.{% else %}Capture it here, then take it one step at a time.{% endif %}</p>
+        </div>
+        <form method="post" class="task-form" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-mark">*</span>{% endif %}</label>
+                    {{ field }}
+                    {% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}
+                    {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                </div>
+            {% endfor %}
+            {% if form.non_field_errors %}
+                <div class="form-errors">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+            {% endif %}
+            <div class="form-actions">
+                <a class="button button-quiet" href="{% url 'tasks:task_list' %}">Cancel</a>
+                <button class="button button-primary" type="submit">{% if task %}Save changes{% else %}Create task{% endif %} <span aria-hidden="true">→</span></button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

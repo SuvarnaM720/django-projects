@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>{% block title %}Daymark — make room for what matters{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'tasks/css/style.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="{% url 'tasks:home' %}" aria-label="Daymark home">
+                <span class="brand-mark" aria-hidden="true">d</span>
+                <span>daymark<span class="brand-period">.</span></span>
+            </a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'tasks:home' %}">Home</a>
+                <a class="{% if request.resolver_match.url_name == 'task_list' %}active{% endif %}" href="{% url 'tasks:task_list' %}">My tasks</a>
+            </nav>
+            <div class="profile-chip">
+                <img src="{% static 'tasks/images/profile-avatar.svg' %}" alt="Profile photo placeholder">
+                <span>My profile</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        {% if messages %}
+            <div class="messages" role="status">
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <span>Made for calmer, more focused days.</span>
+        <a href="{% url 'admin:index' %}">Admin</a>
+    </footer>
+</body>
+</html>
